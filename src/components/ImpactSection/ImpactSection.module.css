@@ -1,0 +1,309 @@
+.impactSection {
+  position: relative;
+  padding: 0;
+  width: 100%;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.container {
+  max-width: 1400px;
+  width: 100%;
+  padding: 2rem;
+  position: relative;
+  z-index: 2;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.sectionTitle {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: var(--primary-text);
+  margin-bottom: 1rem;
+  font-family: var(--font-heading);
+  letter-spacing: -0.02em;
+}
+
+.sectionSubtitle {
+  font-size: 1.3rem;
+  color: var(--accent-gold);
+  opacity: 0.9;
+  font-family: var(--font-body);
+}
+
+.impactGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-bottom: 4rem;
+}
+
+.impactCard {
+  background: var(--glass-overlay);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 15px;
+  padding: 2rem;
+  text-align: center;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.impactCard:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  background: var(--glass-overlay-light);
+}
+
+.metricValue {
+  font-size: 1.8rem;
+  font-weight: 600;
+  color: var(--accent-green);
+  margin-bottom: 0.5rem;
+  font-family: var(--font-heading);
+}
+
+.metricLabel {
+  font-size: 1.1rem;
+  color: var(--primary-text);
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  font-family: var(--font-heading);
+}
+
+.metricDescription {
+  font-size: 0.95rem;
+  color: var(--primary-text);
+  opacity: 0.8;
+  line-height: 1.5;
+  font-family: var(--font-body);
+}
+
+.statement {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  max-width: 900px;
+}
+
+.heroTitle {
+  font-size: 12rem;
+  font-weight: 900;
+  color: var(--primary-text);
+  margin-bottom: 2rem;
+  font-family: var(--font-heading);
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, var(--primary-text) 0%, var(--accent-gold) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: fadeInScale 1.2s ease-out;
+}
+
+.heroTagline {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: #000000;
+  margin-bottom: 0.5rem;
+  font-family: var(--font-heading);
+  letter-spacing: -0.01em;
+}
+
+.heroSubtitle {
+  font-size: 1.2rem;
+  font-weight: 400;
+  color: var(--primary-text);
+  opacity: 0.9;
+  margin-bottom: 2rem;
+  font-family: var(--font-body);
+}
+
+.mainStatement {
+  font-size: 1.4rem;
+  line-height: 1.9;
+  color: var(--primary-text);
+  margin-top: 3rem;
+  text-align: left;
+  font-family: var(--font-body);
+  font-weight: 300;
+  max-width: 700px;
+  opacity: 0.95;
+  animation: fadeInUp 1.2s ease-out 0.3s both;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 0.95;
+    transform: translateY(0);
+  }
+}
+
+.coreCompetencies {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.competencyGroup {
+  text-align: left;
+}
+
+.competencyTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--accent-gold);
+  margin-bottom: 1rem;
+  font-family: var(--font-heading);
+}
+
+.competencyList {
+  list-style: none;
+  padding: 0;
+}
+
+.competencyList li {
+  padding: 0.5rem 0;
+  color: var(--primary-text);
+  font-size: 1rem;
+  position: relative;
+  padding-left: 1.5rem;
+  font-family: var(--font-body);
+}
+
+.competencyList li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent-green);
+  font-weight: bold;
+}
+
+/* Mobile Styles */
+@media (max-width: 768px) {
+  .impactSection {
+    padding: 3rem 1rem;
+  }
+
+  .container {
+    padding: 1.5rem;
+  }
+
+  .sectionTitle {
+    font-size: 2rem;
+  }
+
+  .sectionSubtitle {
+    font-size: 1.1rem;
+  }
+
+  .impactGrid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .statement {
+    padding: 0;
+  }
+
+  .heroTitle {
+    font-size: 6rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .heroTagline {
+    font-size: 1.3rem;
+  }
+
+  .heroSubtitle {
+    font-size: 1rem;
+  }
+
+  .mainStatement {
+    font-size: 1.2rem;
+    margin-top: 2rem;
+  }
+
+  .coreCompetencies {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .metricValue {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .impactSection {
+    padding: 2rem 1rem;
+  }
+
+  .container {
+    padding: 1rem;
+  }
+
+  .sectionTitle {
+    font-size: 1.8rem;
+  }
+
+  .sectionSubtitle {
+    font-size: 1rem;
+  }
+
+  .heroTitle {
+    font-size: 4rem;
+    margin-bottom: 1rem;
+  }
+
+  .heroTagline {
+    font-size: 1.1rem;
+  }
+
+  .heroSubtitle {
+    font-size: 0.95rem;
+  }
+
+  .statement {
+    padding: 0;
+  }
+
+  .mainStatement {
+    font-size: 1.1rem;
+    line-height: 1.7;
+  }
+
+  .competencyTitle {
+    font-size: 1.1rem;
+  }
+
+  .competencyList li {
+    font-size: 0.95rem;
+  }
+}

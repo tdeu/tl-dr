@@ -1,11 +1,15 @@
 .footer {
-  background-color: rgba(165, 214, 167, 0.8);
-  padding: 1rem;
+  background: var(--glass-overlay);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding: 2rem 1rem;
   text-align: center;
   width: 100%;
   opacity: 0;
   visibility: hidden;
   transition: opacity 0.3s ease, visibility 0.3s ease;
+  position: relative;
 }
 
 .footer.visible {
@@ -14,42 +18,76 @@
 }
 
 .socialIcons {
-  margin-bottom: 0.5rem;
   display: flex;
   justify-content: center;
-  gap: 1rem;
-  margin-bottom: 0.5rem;
-}
-
-.preselected {
-  background-color: black;
-  color: white !important;
-  padding: 2px 4px;
-  border-radius: 3px;
-  text-decoration: none;
-  cursor: pointer;
-  display: inline-block;
-}
-
-.preselected:hover {
-  opacity: 0.8;
-}
-
-.romanNumeral {
-  font-size: 0.9rem;
-  color: #333;
+  align-items: center;
+  gap: 2rem;
+  margin-bottom: 1rem;
 }
 
 .iconLink {
-  color: #333;
-  transition: color 0.3s ease;
+  color: var(--primary-text);
+  transition: all 0.3s ease;
+  opacity: 0.7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem;
+  border-radius: 10px;
+  background: transparent;
 }
+
 .iconLink:hover {
-  color: #4a90e2;
+  color: var(--accent-gold);
+  opacity: 1;
+  background: var(--glass-overlay-light);
+  transform: translateY(-3px);
+}
+
+.iconLink svg {
+  width: 24px;
+  height: 24px;
 }
 
 .romanNumeral {
-  font-weight: bold;
-  font-size: 0.9rem;
-  color: #333;
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: var(--primary-text);
+  opacity: 0.8;
+  letter-spacing: 0.1em;
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 1.5rem 1rem;
+  }
+
+  .socialIcons {
+    gap: 1.5rem;
+  }
+
+  .iconLink svg {
+    width: 22px;
+    height: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+  .socialIcons {
+    gap: 1rem;
+  }
+
+  .iconLink {
+    padding: 0.4rem;
+  }
+
+  .iconLink svg {
+    width: 20px;
+    height: 20px;
+  }
+
+  .romanNumeral {
+    font-size: 0.85rem;
+  }
 }

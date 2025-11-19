@@ -5,10 +5,11 @@ const Triangle = () => {
   return (
     <div className={styles.homepage}>
       <div className={styles.heroContent}>
-        <h1 className={styles.mainTitle}>
-          <span className={styles.selectedText}>TL;DR</span>
-        </h1>
-        <p className={styles.subtitle}>Cultivating <br /> Digital <br />Clarity</p>
+        <h1 className={styles.mainTitle}>TL;DR</h1>
+        <p className={styles.tagline}>Scaling Crypto Operations Across Africa</p>
+        <p className={styles.subtitle}>
+          Strategic Tech Leadership at Africa's Largest Stablecoin Company
+        </p>
       </div>
     </div>
   );

@@ -5,8 +5,10 @@ const HamburgerMenu = ({ onSectionClick }) => {
   const [activeItem, setActiveItem] = useState(null);
 
   const menuItems = [
-    { id: 'me', label: 'About Me' },
-    { id: 'activity', label: 'Activity' }
+    { id: 'impact', label: 'Impact' },
+    { id: 'experience', label: 'Experience' },
+    { id: 'activity', label: 'Innovation Lab' },
+    { id: 'opportunities', label: 'Connect' }
   ];
 
   const scrollToSection = (sectionId) => {

@@ -86,13 +86,14 @@
   }
   
   .itemLink {
-    color: #4a90e2;
+    color: var(--primary-text);
     text-decoration: none;
     transition: color 0.3s ease;
+    font-weight: 600;
   }
-  
+
   .itemLink:hover {
-    color: #357abd;
+    color: var(--accent-gold);
     text-decoration: underline;
   }
   

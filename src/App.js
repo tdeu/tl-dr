@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import styles from './App.module.css';
 import Triangle from './components/Homepage/Triangle';
-import AboutSection from './components/AboutSection/AboutSection';
+import ImpactSection from './components/ImpactSection/ImpactSection';
+import Timeline from './components/Timeline/Timeline';
 import UnifiedGitHubFeed from './components/UnifiedGitHubFeed/UnifiedGitHubFeed';
+import OpportunitySection from './components/OpportunitySection/OpportunitySection';
 import Footer from './components/Footer';
 import HamburgerMenu from './components/Hamburger/HamburgerMenu';
 import './global.css';
@@ -41,14 +43,16 @@ function App() {
   };
 
   return (
-    <div className={styles.app} style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.4), rgba(0, 0, 0, 0.4)), url(${backgroundImage})` }}>
+    <div className={styles.app} style={{ backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(${backgroundImage})` }}>
       <HamburgerMenu onSectionClick={handleSectionClick} />
-      <div className={styles.topSection}>
-        {isTriangleVisible && <Triangle />}
-        <div className={styles.contentWrapper}>
-          <AboutSection isMobile={isMobile} />
-        </div>
-      </div>
+
+      {/* Hero + Impact Section (Combined) */}
+      <ImpactSection isMobile={isMobile} />
+
+      {/* Professional Timeline */}
+      <Timeline isMobile={isMobile} />
+
+      {/* Innovation Lab (GitHub Feed) */}
       <div id="activity" className={styles.contentSection}>
         <div className={styles.flexContainer}>
           <div className={styles.unifiedSection}>
@@ -56,6 +60,7 @@ function App() {
           </div>
         </div>
       </div>
+
       <Footer isVisible={isFooterVisible} />
     </div>
   );

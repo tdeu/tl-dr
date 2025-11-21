@@ -8,7 +8,7 @@ const HamburgerMenu = ({ onSectionClick }) => {
     { id: 'impact', label: 'Impact' },
     { id: 'experience', label: 'Experience' },
     { id: 'activity', label: 'Innovation Lab' },
-    { id: 'opportunities', label: 'Connect' }
+    { id: 'connect', label: 'Connect' }
   ];
 
   const scrollToSection = (sectionId) => {

@@ -2,44 +2,41 @@ import React, { useState, useEffect } from 'react';
 import styles from './Timeline.module.css';
 
 const Timeline = ({ isMobile }) => {
-  const [lifetimeStats, setLifetimeStats] = useState({ tech: 0, crypto: 0 });
+  const [yearsStats, setYearsStats] = useState({ tech: 0, crypto: 0 });
 
   useEffect(() => {
-    const calculateLifetimePercentages = () => {
-      const birthDate = new Date('1989-02-15');
+    const calculateYears = () => {
       const techStartDate = new Date('2012-05-01');
       const cryptoStartDate = new Date('2017-09-01');
       const now = new Date();
-
-      // Calculate total lifetime in milliseconds
-      const totalLifetime = now - birthDate;
 
       // Calculate time in tech and crypto in milliseconds
       const timeInTech = now - techStartDate;
       const timeInCrypto = now - cryptoStartDate;
 
-      // Calculate percentages with high precision
-      const techPercentage = (timeInTech / totalLifetime) * 100;
-      const cryptoPercentage = (timeInCrypto / totalLifetime) * 100;
+      // Convert milliseconds to years
+      const millisecondsPerYear = 1000 * 60 * 60 * 24 * 365.25;
+      const techYears = Math.floor(timeInTech / millisecondsPerYear);
+      const cryptoYears = Math.floor(timeInCrypto / millisecondsPerYear);
 
-      setLifetimeStats({
-        tech: techPercentage,
-        crypto: cryptoPercentage
+      setYearsStats({
+        tech: techYears,
+        crypto: cryptoYears
       });
     };
 
     // Calculate immediately
-    calculateLifetimePercentages();
+    calculateYears();
 
-    // Update every 100ms for smooth decimal changes
-    const interval = setInterval(calculateLifetimePercentages, 100);
+    // Update daily to keep years accurate
+    const interval = setInterval(calculateYears, 1000 * 60 * 60 * 24);
 
     return () => clearInterval(interval);
   }, []);
 
   const experiences = [
     {
-      title: 'Country Manager',
+      title: 'Country Operations Manager',
       company: 'Yellow Card Financials',
       location: 'Abidjan, CI',
       period: '2024 - Present',
@@ -158,7 +155,7 @@ const Timeline = ({ isMobile }) => {
       <div className={styles.container}>
         <h2 className={styles.sectionTitle}>Professional Journey</h2>
         <p className={styles.sectionSubtitle}>
-          {lifetimeStats.tech.toFixed(2)}% of my lifetime scaling tech • {lifetimeStats.crypto.toFixed(2)}% in crypto/Web3
+          {yearsStats.tech} years scaling tech • {yearsStats.crypto} years in crypto/Web3
         </p>
 
         <div className={styles.timeline}>

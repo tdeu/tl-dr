@@ -3,7 +3,7 @@ import styles from './Footer.module.css';
 
 const Footer = ({ isVisible }) => {
   return (
-    <footer className={`${styles.footer} ${isVisible ? styles.visible : ''}`}>
+    <footer id="connect" className={`${styles.footer} ${isVisible ? styles.visible : ''}`}>
       <div className={styles.socialIcons}>
         <a 
           href="https://t.me/tderouck" 
